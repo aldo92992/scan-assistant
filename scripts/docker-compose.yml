@@ -1,0 +1,16 @@
+services:
+  inference-service:
+    image: registry.gitlab.com/golden-gd/servers-files/scan-assistant:test-0.1.0
+    restart: unless-stopped
+    container_name: scan-assistant
+    environment:
+    - PROFILE_ACTIVE=test
+    ports:
+    - 8020:8020
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+    logging:
+      options:
+        max-size: 50m

@@ -162,9 +162,25 @@ def _log_costs_per_request(
     inference_type: str, model_name: str, inference_option: str, response: Union[ModelResponse, None]
 ):
     try:
-        total = completion_cost(completion_response=response)
+        input_tokens = response.usage.prompt_tokens
+        output_tokens = response.usage.completion_tokens
+        input_cost, output_cost = cost_per_token(
+            model=model_name,
+            prompt_tokens=input_tokens,
+            completion_tokens=output_tokens,
+        )
+
         logger.info(
-            f"💰 COST [{inference_type}] [{inference_option}] [{model_name}] >>> {total}"
+            f"""
+            💰💰💰 
+            ENDPOINT >>> [{inference_option}]
+            MODEL >>> [{model_name}] 
+            INPUT TOKENS >>> [{input_tokens}]
+            OUTPUT TOKENS >>> [{output_tokens}]
+            INPUT COST [{input_cost}]
+            OUTPUT COST [{output_cost}]
+            TOTAL COST >>> [{completion_cost(completion_response=response)}] 
+            💰💰💰"""
         )
     except:
         pass
@@ -189,7 +205,7 @@ def _select_model(free_option: bool = True, is_assistant: bool = False) -> str:
     if is_prod and free_option:
         return MODEL_LIST.get("g-free")
 
-    return MODEL_LIST.get("g-paid")
+    return MODEL_LIST.get("g-free")
 
 
 def _parse_json_response(content: str) -> dict:

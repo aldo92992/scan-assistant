@@ -164,7 +164,7 @@ class ScanService:
         ) -> dict[str,Any]:
         try:
             async with session.post(url, json=payload, headers=headers) as response:
-                logger.debug(f"Received response from {url}: {response}, {payload}")
+                #logger.debug(f"Received response from {url}: {response}, {payload}")
                 if response.status != 200:
                     text = await response.text()
                     raise ScanAPIException(

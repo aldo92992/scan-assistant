@@ -60,7 +60,6 @@ class ScanAssistantHandler(BaseInferenceHandler):
                 result = await self._inference(
                     prompt=messages,
                     structure_response=ScanResponse,
-                    assistant=True,
                     inference_option=inference_option,
                 )
                 actual_query = result.get("inference", {})
@@ -96,7 +95,6 @@ class ScanAssistantHandler(BaseInferenceHandler):
             result_resp = await self._inference(
                 prompt=messages_resp,
                 structure_response=ChatResponse,
-                assistant=True,
                 inference_option=inference_option,
             )
             
